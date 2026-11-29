@@ -1,11 +1,34 @@
 # 🛡️ AML Shield — Enterprise Anti-Money-Laundering (AML) Detection & Financial Crime Intelligence Platform
 
-[![Vercel Deployment](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=flat&logo=vercel)](https://anti-money-zxrc.vercel.app)
-[![API Status](https://img.shields.io/badge/API%20Status-Live-success)](https://anti-money-zxrc.vercel.app/api/health)
+[![Vercel Deployment](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://anti-money-zxrc.vercel.app)
+[![API Status](https://img.shields.io/badge/API%20Status-Live%20&%20Healthy-success?style=for-the-badge)](https://anti-money-zxrc.vercel.app/api/health)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://anti-money-zxrc.vercel.app/docs)
+[![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://anti-money-zxrc.vercel.app)
 
-> **Live Web Application:** [https://anti-money-zxrc.vercel.app](https://anti-money-zxrc.vercel.app)  
-> **API & Interactive Swagger Docs:** [https://anti-money-zxrc.vercel.app/docs](https://anti-money-zxrc.vercel.app/docs)  
-> **Demo Login:** Username: `admin` | Password: `Password123!`
+---
+
+## 🌐 Live Deployment & Interactive Demo
+
+The complete full-stack application (React 18 frontend + Python FastAPI backend + SQLite ML analytics engine) is deployed and publicly accessible 24/7 on Vercel:
+
+| Resource | Direct Link | Description |
+|---|---|---|
+| **Web Dashboard** | **[https://anti-money-zxrc.vercel.app](https://anti-money-zxrc.vercel.app)** | Production frontend with live transaction feeds, alerts, and graphs |
+| **API Swagger UI** | **[https://anti-money-zxrc.vercel.app/docs](https://anti-money-zxrc.vercel.app/docs)** | Interactive OpenAPI Swagger documentation for all REST endpoints |
+| **Backend Health** | **[https://anti-money-zxrc.vercel.app/api/health](https://anti-money-zxrc.vercel.app/api/health)** | Real-time service, database, and ML engine operational status |
+
+### 🔑 Demo Login Credentials
+
+You can log in directly using any of the pre-seeded compliance roles below:
+
+| Role | Username | Email | Password | Access Level |
+|---|---|---|---|---|
+| **Admin** *(Full Access)* | `admin` | `admin@aml-shield.com` | `Password123!` | Full system administration, surveillance rule management, ML retraining, user access |
+| **AML Analyst** | `analyst` | `analyst@aml-shield.com` | `Password123!` | Transaction surveillance, alerts triage queue, feedback loop submissions |
+| **Investigator** | `investigator` | `investigator@aml-shield.com` | `Password123!` | Case dossiers, evidence locker, investigator notes, FinCEN SAR filing workflows |
+| **Auditor / Viewer** | `viewer` | `viewer@aml-shield.com` | `Password123!` | Read-only compliance audits, executive KPI summaries, and export downloads |
+
+---
 
 **AML Shield** is a production-ready, full-stack Anti-Money-Laundering surveillance web application designed for financial institutions, compliance teams, and forensic investigators. The system combines rule-based heuristics, statistical anomaly detection, unsupervised Machine Learning (Isolation Forest), graph network analytics (NetworkX), Explainable AI (natural language risk drivers and feature contributions), case management workflows, and an analyst feedback loop for false-positive reduction.
 
