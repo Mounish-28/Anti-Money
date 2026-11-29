@@ -1,6 +1,9 @@
 import os
+import tempfile
 from pydantic_settings import BaseSettings
 from typing import List
+
+default_db_url = f"sqlite:///{os.path.join(tempfile.gettempdir(), 'aml_shield.db')}" if os.getenv("VERCEL") else "sqlite:///./aml_shield.db"
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "AML Shield — Anti-Money-Laundering Platform"
@@ -13,7 +16,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     
     # Database - Default to SQLite for easy local dev/testing, PostgreSQL for production
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./aml_shield.db")
+    DATABASE_URL: str = os.getenv("DATABASE_URL", default_db_url)
     
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = [
@@ -42,6 +45,7 @@ class Settings(BaseSettings):
 
     class Config:
         case_sensitive = True
+        extra = "ignore"
         env_file = ".env"
 
 settings = Settings()
