@@ -1,11 +1,12 @@
 import os
 import sys
 
-# Ensure backend directory is in Python path for absolute imports
-backend_dir = os.path.join(os.path.dirname(__file__), "..", "backend")
-sys.path.insert(0, os.path.abspath(backend_dir))
+current_dir = os.path.dirname(os.path.abspath(__file__))
+parent_dir = os.path.dirname(current_dir)
+backend_dir = os.path.join(parent_dir, "backend")
+
+for p in [backend_dir, parent_dir, current_dir]:
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from app.main import app
-
-# Vercel Serverless Function entrypoint
-app = app

@@ -27,8 +27,7 @@ app.add_middleware(
 # Include Main API Router
 app.include_router(api_router, prefix=settings.API_V1_STR)
 
-@app.on_event("startup")
-def startup_event():
+def init_db():
     # Create DB tables
     Base.metadata.create_all(bind=engine)
     
@@ -43,6 +42,16 @@ def startup_event():
         print(f"[WARN] Error during auto-seeding: {e}")
     finally:
         db.close()
+
+# Ensure database and seed data are initialized immediately on module load
+try:
+    init_db()
+except Exception as e:
+    print(f"[WARN] Initial database startup error: {e}")
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
 
 @app.get("/")
 def root():

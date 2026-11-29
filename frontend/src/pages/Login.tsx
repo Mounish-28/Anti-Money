@@ -27,7 +27,14 @@ export const Login: React.FC = () => {
       });
       navigate('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Authentication failed. Please check credentials.');
+      console.error('Login error:', err);
+      const detail = err.response?.data?.detail;
+      const errorMsg = typeof detail === 'string'
+        ? detail
+        : Array.isArray(detail)
+        ? detail.map((d: any) => d.msg).join(', ')
+        : (err.response?.status ? `Server error (${err.response.status}): ${err.message}` : err.message || 'Authentication failed. Please check credentials.');
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }
