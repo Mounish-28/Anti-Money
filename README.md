@@ -1,5 +1,12 @@
 # 🛡️ AML Shield — Enterprise Anti-Money-Laundering (AML) Detection & Financial Crime Intelligence Platform
 
+[![Vercel Deployment](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=flat&logo=vercel)](https://anti-money-zxrc.vercel.app)
+[![API Status](https://img.shields.io/badge/API%20Status-Live-success)](https://anti-money-zxrc.vercel.app/api/health)
+
+> **Live Web Application:** [https://anti-money-zxrc.vercel.app](https://anti-money-zxrc.vercel.app)  
+> **API & Interactive Swagger Docs:** [https://anti-money-zxrc.vercel.app/docs](https://anti-money-zxrc.vercel.app/docs)  
+> **Demo Login:** Username: `admin` | Password: `Password123!`
+
 **AML Shield** is a production-ready, full-stack Anti-Money-Laundering surveillance web application designed for financial institutions, compliance teams, and forensic investigators. The system combines rule-based heuristics, statistical anomaly detection, unsupervised Machine Learning (Isolation Forest), graph network analytics (NetworkX), Explainable AI (natural language risk drivers and feature contributions), case management workflows, and an analyst feedback loop for false-positive reduction.
 
 ---
