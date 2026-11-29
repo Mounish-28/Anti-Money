@@ -13,19 +13,21 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url="/docs",
     redoc_url="/redoc",
+    redirect_slashes=False,
 )
 
-# CORS configuration
+# CORS configuration - robust for cross-origin requests & Vercel serverless
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Include Main API Router
+# Include Main API Router both with /api prefix and root for universal Vercel rewrite compatibility
 app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(api_router)
 
 def init_db():
     # Create DB tables
